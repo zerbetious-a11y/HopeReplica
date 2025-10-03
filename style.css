@@ -1,0 +1,908 @@
+/* --- 0. CSS Reset & Variables --- */
+:root {
+    --color-light-primary: #ffffff;
+    --color-light-bg: #f8f8f8;
+    --color-university-blue: #004d99;
+    --color-cta-red: #e31c3d;
+    --color-dark-text: #1c1c1c; 
+    --color-purple-hover: #7c4dff; 
+    --color-border: #e0e0e0;
+    --color-cursor: var(--color-cta-red); 
+    --font-primary: 'Poppins', sans-serif;
+    --font-display: 'Playfair Display', serif; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CRITICAL FIX: Global list style reset for safety */
+ul, ol {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--color-light-bg);
+    color: var(--color-dark-text);
+    /* FIX 1: Hiding default cursor AGGRESSIVELY */
+    cursor: none !important; 
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    color: var(--color-dark-text);
+    letter-spacing: 0.5px;
+}
+
+h1 { font-size: 4rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 1.75rem; }
+
+a {
+    text-decoration: none;
+    color: var(--color-university-blue);
+    position: relative; 
+    transition: color 0.3s;
+}
+
+/* FIX 4: Background Wave/Pattern for light sections */
+.content-section-light {
+    background-color: var(--color-light-bg); 
+    /* Subtle geometric pattern (light gray triangles) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23e0e0e0' fill-opacity='0.2'%3E%3Cpath fill-rule='evenodd' d='M0 80V0h40L0 40M80 0H40l40 40'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 80px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- 1. Custom Cursor --- */
+.cursor-dot, .cursor-outline {
+    pointer-events: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5000;
+}
+
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-cursor);
+    border-radius: 50%;
+}
+
+.cursor-outline {
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--color-cursor);
+    border-radius: 50%;
+    transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+/* --- 2. Header Styling with Mega Menu & Link Hover Fixes --- */
+.sticky-header {
+    background-color: var(--color-light-primary);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2000;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-bottom: 3px solid var(--color-university-blue);
+}
+
+.header-content {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 30px;
+}
+
+.header-logo-image {
+    height: 60px; 
+    width: auto;
+    transition: opacity 0.3s;
+}
+
+.main-nav {
+    justify-self: center;
+}
+
+/* FINAL CRITICAL FIX: Ensure the list is always unstyled AND uses flex for horizontal layout */
+.main-nav ul {
+    list-style: none !important; 
+    display: flex !important;    
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav li {
+    list-style: none !important; 
+    margin: 0 15px;
+    position: relative;
+}
+
+.main-nav a {
+    color: var(--color-dark-text);
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+/* FIX 2 & 6: Custom Link Hover Effect (Navigation) */
+.main-nav a:hover, .main-nav a:focus {
+    color: var(--color-cta-red);
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -3px;
+    left: 50%; /* Start from the center */
+    transform: translateX(-50%);
+    background-color: var(--color-cta-red);
+    transition: width 0.3s ease-out;
+}
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+.main-nav a i {
+    font-size: 0.7em;
+    margin-left: 5px;
+}
+
+/* Mega Menu Structure */
+.mega-menu {
+    position: absolute;
+    top: 100%; /* Position below the main link */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px; 
+    display: none;
+    padding: 20px;
+    background-color: var(--color-light-primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--color-university-blue);
+    border-radius: 0 0 8px 8px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.has-submenu:hover .mega-menu {
+    display: grid;
+    opacity: 1;
+    visibility: visible;
+}
+
+.mega-column h4 {
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    color: var(--color-university-blue);
+    margin-bottom: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.mega-column h4 i {
+    margin-right: 8px;
+    color: var(--color-cta-red);
+}
+
+.mega-column ul {
+    display: block !important; 
+}
+
+.mega-column li {
+    margin: 8px 0 !important;
+}
+
+.mega-column a {
+    font-weight: 400;
+    color: var(--color-dark-text);
+    transition: color 0.3s;
+    padding: 0;
+    display: block;
+    /* Custom link hover for sub-menus */
+}
+
+.mega-column a:hover {
+    color: var(--color-cta-red);
+    text-decoration: none; /* Ensure no text-decoration underline here */
+    letter-spacing: 0.5px;
+}
+
+.menu-cta {
+    background-color: var(--color-light-bg);
+    padding: 20px;
+    border-radius: 6px;
+    border-left: 1px solid var(--color-border);
+}
+
+.menu-cta h4 {
+    color: var(--color-dark-text);
+}
+
+.menu-cta p {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.menu-btn {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* --- 3. Buttons & General Utility --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    /* FIX 6: General button hover transitions */
+    transition: background-color 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s; 
+    letter-spacing: 0.5px;
+}
+
+.btn:hover { /* FIX 6: Universal button hover style */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary-blue {
+    background-color: var(--color-university-blue);
+    color: var(--color-light-primary);
+    border: 2px solid var(--color-university-blue);
+}
+
+.btn-primary-blue:hover {
+    background-color: #003366;
+    transform: translateY(-2px);
+}
+
+.btn-cta-red {
+    background-color: var(--color-cta-red);
+    color: var(--color-light-primary);
+    border: 2px solid var(--color-cta-red);
+}
+
+.btn-cta-red:hover {
+    background-color: #a3152c;
+    transform: translateY(-2px);
+}
+
+.large-btn {
+    padding: 15px 35px;
+    font-size: 1rem;
+}
+.large-btn i {
+    margin-right: 8px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.section-heading::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background-color: var(--color-cta-red);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+.section-heading-left {
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-heading-left::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background-color: var(--color-university-blue);
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+.section-heading-small {
+    text-align: center;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--color-university-blue);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* --- 4. Content Sections (Routing) --- */
+main {
+    padding-top: 90px; /* Offset for fixed header */
+}
+
+.hidden-page {
+    display: none;
+    min-height: 80vh;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('hope_campus_hero.jpg') no-repeat center center/cover;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    color: var(--color-light-primary);
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    margin-bottom: 30px;
+    line-height: 1.1;
+}
+
+/* Stats Section */
+.stats-section {
+    background-color: var(--color-university-blue);
+    color: var(--color-light-primary);
+    padding: 40px 0;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 15px 30px;
+}
+
+/* NOTE: CSS cannot fix the counting to 0 issue, which is a JS bug. */
+.stat-number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 5px;
+    color: var(--color-cta-red);
+}
+
+.stat-label {
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Academic Programs Section */
+.programs-section {
+    padding: 80px 0;
+    background-color: var(--color-light-primary);
+}
+
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.program-card {
+    background-color: var(--color-light-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+    border-top: 5px solid var(--color-cta-red);
+}
+
+.program-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+}
+
+.program-icon {
+    font-size: 3rem;
+    color: var(--color-university-blue);
+    margin-bottom: 15px;
+}
+
+.program-card h3 {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.program-card p {
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* FIX 6: Custom link hover for card links */
+.card-link {
+    font-weight: 600;
+    display: block;
+    margin-top: 10px;
+    transition: color 0.3s, letter-spacing 0.3s;
+    text-decoration: none !important; 
+}
+
+.card-link:hover {
+    color: var(--color-cta-red);
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--color-cta-red);
+}
+
+/* Campus Section */
+.campus-section {
+    padding: 80px 0;
+    background-color: var(--color-light-bg);
+}
+
+.campus-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.campus-text p {
+    margin-bottom: 25px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.campus-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.image-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.image-box-large {
+    grid-column: 1 / 3;
+}
+
+.image-box-small {
+    grid-column: 2 / 3;
+    align-self: end; 
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    will-change: transform; 
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 77, 153, 0.7); 
+    color: var(--color-light-primary);
+    padding: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.image-caption i {
+    margin-right: 5px;
+}
+
+/* Resources Section */
+.resources-section {
+    padding: 80px 0;
+    background-color: var(--color-university-blue);
+    color: var(--color-light-primary);
+}
+
+.resources-section .section-heading {
+    color: var(--color-light-primary);
+}
+
+.resources-section .section-heading::after {
+    background-color: var(--color-cta-red);
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.resource-group h3 {
+    color: var(--color-cta-red);
+    font-family: var(--font-primary);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.resource-group h3 i {
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+
+.resource-group ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.resource-group li {
+    margin-bottom: 10px;
+}
+
+/* FIX 6: Custom link hover for resource links */
+.resource-group a {
+    color: var(--color-light-primary);
+    font-weight: 400;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
+    transition: color 0.3s, border-bottom-color 0.3s, letter-spacing 0.3s;
+    text-decoration: none !important; 
+}
+
+.resource-group a:hover {
+    color: var(--color-cta-red);
+    border-bottom: 1px solid var(--color-cta-red);
+    letter-spacing: 0.5px;
+}
+
+.video-cta {
+    text-align: center;
+}
+
+/* Simulated Internal Page Styles */
+.page-content {
+    padding: 80px 0;
+    background-color: var(--color-light-primary);
+}
+
+.page-title {
+    margin-bottom: 80px;
+    color: var(--color-university-blue);
+}
+
+.page-split {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.page-split.reverse-split {
+    flex-direction: row-reverse;
+}
+
+.page-text {
+    flex: 1;
+    line-height: 1.7;
+    color: #444;
+}
+
+.page-text h3 {
+    color: var(--color-cta-red);
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.page-image {
+    flex: 1;
+    text-align: center;
+}
+
+.page-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 5. Partner Scroller (The Infinite Loop) --- */
+.partner-scroller-section {
+    padding: 40px 0;
+    background-color: var(--color-light-primary);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden; 
+}
+
+.scrolling-logos {
+    white-space: nowrap;
+    overflow: hidden;
+}
+/* NOTE: The movement of the logo-track is a JS issue (Issue 5), the CSS is not the cause. */
+.logo-track {
+    display: inline-block;
+}
+
+.logo-track img {
+    height: 50px; 
+    margin: 0 40px;
+    display: inline-block;
+    vertical-align: middle;
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: filter 0.3s, opacity 0.3s;
+}
+
+.logo-track img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+/* --- 6. Footer --- */
+footer {
+    text-align: center;
+    padding: 60px 0 30px;
+    background-color: var(--color-university-blue);
+    color: var(--color-light-primary);
+}
+
+.footer-cta {
+    color: var(--color-light-primary);
+    margin-bottom: 40px;
+    font-size: 2rem;
+}
+
+.footer-content {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 40px;
+    margin-bottom: 20px;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.contact-info p, .contact-info a {
+    color: var(--color-light-primary);
+    font-size: 1rem;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+}
+
+.content-section-light {
+    /* Fallback for older browsers */
+    background-color: var(--color-light-bg); 
+    
+    /* Modern Gradient: Subtle shift from near-white to light-blue/grey */
+    background: linear-gradient(
+        180deg, 
+        var(--color-light-primary) 0%, 
+        #f0f5ff 100% /* A very light, subtle blue-grey */
+    ); 
+} 
+.contact-info i {
+    margin-right: 8px;
+    color: var(--color-cta-red);
+}
+
+/* FIX 6: Custom link hover for footer links */
+.footer-link {
+    transition: color 0.3s, letter-spacing 0.3s;
+    text-decoration: none !important; 
+}
+.footer-link:hover {
+    color: var(--color-cta-red);
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--color-cta-red);
+}
+
+.copyright {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.copyright a {
+    color: var(--color-light-primary);
+    font-weight: 400;
+    text-decoration: none !important; 
+    transition: color 0.3s;
+}
+
+.copyright a:hover {
+    color: var(--color-cta-red);
+}
+
+/* --- 7. Media Queries for Responsiveness --- */
+@media (max-width: 1024px) {
+    .mega-menu {
+        width: 100%;
+        left: 0;
+        transform: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+    
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2rem; }
+    
+    .stats-grid {
+        flex-wrap: wrap;
+    }
+    .stat-item {
+        flex-basis: 50%;
+        padding: 15px 10px;
+    }
+    
+    .campus-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .campus-gallery {
+        grid-template-columns: 1fr;
+    }
+    .image-box-large {
+        grid-column: 1 / 2;
+    }
+    .image-box-small {
+        grid-column: 1 / 2;
+        align-self: auto;
+    }
+    
+    .resource-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .page-split {
+        flex-direction: column;
+    }
+    .page-split.reverse-split {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        grid-template-columns: auto 1fr;
+        gap: 15px;
+    }
+    
+    .main-nav {
+        grid-column: 1 / 3;
+        justify-self: start;
+        width: 100%;
+        border-top: 1px solid var(--color-border);
+        padding-top: 10px;
+    }
+    
+    .main-nav ul {
+        flex-direction: column !important;
+    }
+    
+    .main-nav li {
+        margin: 5px 0 !important;
+    }
+
+    .main-nav .has-submenu {
+        margin-top: 10px; 
+    }
+    
+    .mega-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border-top: none;
+        border-radius: 0;
+        padding: 10px 0 0 20px;
+        grid-template-columns: 1fr;
+    }
+    
+    .mega-column {
+        margin-bottom: 15px;
+    }
+    
+    .cta-button-area {
+        display: none; /* Hide top right CTA on mobile for space */
+    }
+
+    .footer-cta {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.75rem; }
+    
+    .hero-section {
+        height: 450px;
+    }
+    
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.8rem;
+    }
+
+    .stat-item {
+        flex-basis: 100%;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .stat-item:last-child {
+        border-bottom: none;
+    }
+    
+    .contact-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
