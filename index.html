@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hope Enterprise University College - Academic Excellence</title>
     
-    <link rel="stylesheet" href="style.css"> 
-    
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Authentication Script (must load first) -->
+    <script src="auth.js"></script>
 </head>
+<body>ead>
 <body>
 
     <div class="cursor-dot"></div>
@@ -54,11 +56,14 @@
                     <li><a href="#academics" class="nav-link">Academics</a></li>
                     <li><a href="#campus" class="nav-link">Campus Life</a></li>
                     <li><a href="#resources" class="nav-link">Downloads</a></li>
-                </ul>
-            </nav>
-            
-            <div class="cta-button-area">
-                <a href="http://www.hopeuniversitycollege.org/pdf/Application_Form.pdf" target="_blank" class="btn btn-cta-red">Apply Now</a>
+              <div class="cta-button-area">
+                <div class="user-info">
+                    <span class="welcome-text"><i class="fas fa-user-circle"></i> <span id="currentUser"></span></span>
+                    <button onclick="logout()" class="btn btn-logout" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>class="btn btn-cta-red">Apply Now</a>
             </div>
         </div>
     </header>

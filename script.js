@@ -1,6 +1,13 @@
 // --- CRITICAL FIX: Defer script execution until everything is fully loaded ---
 window.addEventListener('load', function() {
     
+    // Display current logged-in user
+    const currentUserElement = document.getElementById('currentUser');
+    const username = sessionStorage.getItem('username');
+    if (currentUserElement && username) {
+        currentUserElement.textContent = username.charAt(0).toUpperCase() + username.slice(1);
+    }
+    
     gsap.registerPlugin(ScrollTrigger);
 
     // Initial check: ensure all triggers are set up correctly on load

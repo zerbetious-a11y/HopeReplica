@@ -242,29 +242,61 @@ a {
     background-color: var(--color-light-bg);
     padding: 20px;
     border-radius: 6px;
-    border-left: 1px solid var(--color-border);
+    /* User Info & Logout Button Styles */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-.menu-cta h4 {
+.welcome-text {
     color: var(--color-dark-text);
-}
-
-.menu-cta p {
+    font-weight: 500;
     font-size: 0.9rem;
-    margin-bottom: 15px;
-    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }
 
-.menu-btn {
-    width: 100%;
-    text-align: center;
+.welcome-text i {
+    color: var(--color-university-blue);
+    font-size: 1.2rem;
 }
 
+.btn-logout {
+    background-color: transparent;
+    color: var(--color-cta-red);
+    border: 2px solid var(--color-cta-red);
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-primary);
+}
+
+.btn-logout:hover {
+    background-color: var(--color-cta-red);
+    color: var(--color-light-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(227, 28, 61, 0.3);
+}
 
 /* --- 3. Buttons & General Utility --- */
 .btn {
     display: inline-block;
     padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    /* FIX 6: General button hover transitions */
+    transition: background-color 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s; 
+    letter-spacing: 0.5px;
+};
     border-radius: 50px;
     font-weight: 600;
     text-transform: uppercase;
