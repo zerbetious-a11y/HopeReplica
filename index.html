@@ -15,6 +15,26 @@
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
 
+    <!-- Auth Overlay -->
+    <section id="auth-overlay" class="auth-overlay" aria-modal="true" role="dialog" aria-labelledby="auth-title" aria-hidden="true">
+        <div class="auth-card" role="document">
+            <div class="auth-brand"><i class="fas fa-shield-alt"></i></div>
+            <h2 id="auth-title">Enter Access Code</h2>
+            <p class="auth-subtitle">This area is protected. Please authenticate to continue.</p>
+            <form id="auth-form" autocomplete="off">
+                <div class="input-group">
+                    <input id="access-code" type="password" placeholder="Access code" aria-label="Access code" required />
+                    <button type="button" id="toggle-visibility" class="icon-btn" aria-label="Show access code">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <p class="auth-error" id="auth-error" role="alert" aria-live="polite"></p>
+                <button id="auth-submit" type="submit" class="btn btn-primary-blue large-btn full-width">Continue</button>
+            </form>
+            <p class="auth-footnote">Need access? Contact the administrator.</p>
+        </div>
+    </section>
+
     <header id="main-header" class="sticky-header">
         <div class="container header-content">
             <div class="logo-area">
@@ -59,6 +79,7 @@
             
             <div class="cta-button-area">
                 <a href="http://www.hopeuniversitycollege.org/pdf/Application_Form.pdf" target="_blank" class="btn btn-cta-red">Apply Now</a>
+                <button id="logoutButton" type="button" class="btn btn-cta-red logout-btn" style="display: none;">Log out</button>
             </div>
         </div>
     </header>
