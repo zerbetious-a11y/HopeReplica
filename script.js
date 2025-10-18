@@ -1,6 +1,65 @@
 // --- CRITICAL FIX: Defer script execution until everything is fully loaded ---
 window.addEventListener('load', function() {
     
+    // Check authentication status for dashboard
+    checkDashboardAuth();
+    
+    function checkDashboardAuth() {
+        // Only check auth if we're on dashboard page
+        if (window.location.pathname.includes('dashboard.html')) {
+            const session = getSession();
+            if (!session) {
+                window.location.href = 'index.html';
+                return;
+            }
+            showWelcomeMessage(session);
+        }
+    }
+    
+    function getSession() {
+        let session = sessionStorage.getItem('huc_session');
+        if (!session) {
+            session = localStorage.getItem('huc_session');
+        }
+        
+        if (session) {
+            try {
+                return JSON.parse(session);
+            } catch (e) {
+                clearSession();
+                return null;
+            }
+        }
+        return null;
+    }
+    
+    function showWelcomeMessage(session) {
+        const subtitle = document.querySelector('.hero-subtitle');
+        if (subtitle && session) {
+            subtitle.textContent = `Welcome back, ${session.username}! Developing Leadership for a World of Hope`;
+        }
+    }
+    
+    function clearSession() {
+        sessionStorage.removeItem('huc_session');
+        localStorage.removeItem('huc_session');
+    }
+    
+    // Make logout function globally available
+    window.logout = function() {
+        clearSession();
+        
+        // Animate logout if GSAP is available
+        gsap.to('body', {
+            opacity: 0,
+            duration: 0.5,
+            ease: 'power2.out',
+            onComplete: () => {
+                window.location.href = 'index.html';
+            }
+        });
+    };{
+    
     gsap.registerPlugin(ScrollTrigger);
 
     // Initial check: ensure all triggers are set up correctly on load
